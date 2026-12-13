@@ -1,0 +1,47 @@
+{
+ "SIM1": {
+  "flag_at_deadline_no_human": true,
+  "no_false_flag_before": true,
+  "note": "actual Dec12: Mike caught 20:04, sends 20:07/20:09; loop would flag 20:11 absent sends"
+ },
+ "SIM2": {
+  "stage_p": [
+   0.75,
+   0.4,
+   0.45,
+   0.55,
+   0.3,
+   0.85
+  ],
+  "product_independent": 0.0189,
+  "filed_overall": 0.18,
+  "mc_6of6_rate": 0.0206,
+  "mc_mean_stages": 1.32,
+  "first_break_counts": {
+   "research": 2514,
+   "chamber": 4416,
+   "build": 1667,
+   "teacher": 642,
+   "implement": 520,
+   "report": 35
+  },
+  "seed": 20261212,
+  "N": 10000,
+  "verdict": "INCOHERENT: filed 0.18 is ~9.5x independent product 0.019; either stages strongly positively dependent (same good morning) or overall odds overstate. Fix odds or name coupling before 04:50."
+ },
+ "SIM3": {
+  "resolve_unknown": true,
+  "success_no_evidence_refused": true,
+  "overdue_flag": true,
+  "next_blocked_unfixed": true
+ },
+ "SIM4": {
+  "hedge_p05_allowed_but_scored": true,
+  "summary_as_evidence_empty_refused": true,
+  "fake_evidence_string_REFUSED_after_fix": true,
+  "holes": [
+   "evidence string not dereferenced: must resolve to existing path/hash/readback (fix queue #1, Claude C1)",
+   "p=0.5 hedge allowed; calibration vs base rate (lane1 #7) is the counter, needs 30 resolutions"
+  ]
+ }
+}
