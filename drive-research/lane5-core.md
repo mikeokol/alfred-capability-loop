@@ -107,3 +107,8 @@ Honest grade: scorer/gate code-closed (drive tests ALL PASS, cost tests
 ALL PASS); cron block is wording a wake worker could skip — behavior
 unproven until Dec 12 21:00 W5 + Dec 13 chain receipts carry both lines
 first and any report passes/records the gate.
+Pushed Dec 12, 2026: drive/ (drive.py, cost_meter.py, both tests) +
+drive-research/ (lanes 1-5, teacher brief, sandbox, results), 12 files,
+commit `62048b119c104a7470df7064d9402e1b804f889c` on
+mikeokol/alfred-capability-loop main, read back at that SHA. Live state
+(drive.jsonl/cost-state.jsonl) excluded.
