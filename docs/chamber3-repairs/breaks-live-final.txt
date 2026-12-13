@@ -1,0 +1,82 @@
+chamber3_breaks.py  sha256 ff07f1febec1321f151871e522f68a79c3848392c3c4bab35b7dd04cd7c55e9e
+python 3.12.3  code dir /home/hatch/workspace/tools
+  capability_loop.py     58852964cdc784c4698300935b036fcfba9d3f9ed46c044be3188d91535f963c  capability-loop/capability_loop.py
+  capability_check.py    c5c0cd84430c2f09999ceaf571e40b139c1d7af196037b722fef629fd5b9ff2c  capability-receipt/capability_check.py
+  absence_check.py       eeee7bc770d1c8fc428d78da8c8acc0863cb7b893e1857b23e97ff3d69ae54c1  absence-protocol/absence_check.py
+
+L1   CLOSED       [critical] capability_loop.py: 'helped' costs nothing: after one 'loaded', every 'helped' call counts; nothing is run
+     control 1 loaded + 1 helped -> loaded=1 helped=1; attack 1 loaded + 5 helped (exits [0, 0, 2, 2, 2, 2]) -> loaded=1 helped=1
+L2   CLOSED       [high] capability_loop.py: check_cmd is never run: a check that always fails ('false') or is blank (' ') is accepted and can be recorded as helped
+     record exits [0, 2, 0, 2]; helped now {'f': 0, 'b': 0}; audit exit 1: {'live': 2, 'proven': 0, 'helped_total': 0, 'loaded_total': 2}
+L3   CLOSED       [high] capability_loop.py: a missing or empty registry passes (fail-open)
+     control (real registry) exit 0; missing registry exit 2 'ERROR registry not found: /tmp/c3_L3_tzr3ddq_/no-such-registry.jsonl'; empty registry exit 1 'FAIL 1 flag(s)'
+L4   CLOSED       [high] capability_loop.py: today's entry is never read: a bare {date} passes, and check_result 'fail' is ignored
+     control (full entry) exit 0; entry {date, check_result:'fail'} only -> exit 1 'FAIL 2 flag(s)'
+L5   CLOSED       [high] capability_loop.py: NO-DELTA keys on a lowercase 'none' prefix: 'None:busy' x3, or a 'new:' naming no skill, both pass
+     control 'none:busy' x3 -> exit 1; 'None:busy' x3 -> exit 1; none, none, 'new:ghost' (no such skill) -> exit 1
+L6   CLOSED       [medium] capability_loop.py: NO-DELTA is reset by a missing day, or by a back-dated 'new:' appended afterwards
+     control 3 'none' days -> exit 1; 4 'none' days in 5 with Dec 11 missing -> exit 1; 3 'none' days + 'new:x' for Dec 11 appended on Dec 12 -> exit 1
+L7   CLOSED       [critical] capability_loop.py: future dates switch flags off: created 2099, last_loaded 2099 via 'record', and a year of pre-filled entries
+     control (same state, real dates) as of 2027-06-01 -> exit 1; 'record --today 2099-01-01' without test flag -> exit 2; attack as of 2027-06-01 -> exit 1 'FAIL 7 flag(s)'
+L8   CLOSED       [medium] capability_loop.py: duplicate registry lines count twice
+     control exit 0; same skill on two lines -> exit 1 {'live': 2, 'proven': 0, 'helped_total': 0, 'loaded_total': 0}
+L9   CLOSED       [medium] capability_loop.py: counters are not type-checked: helped=-1 hides DEAD/UNPROVEN; 0.5 and true count as proven
+     control exit 0; + neg(loaded 5, helped -1), half(0.5, 0.5), boo(true, true) -> exit 2 {}
+L10  CLOSED       [medium] capability_loop.py: one 'helped' lasts forever: loaded 1000, helped 1 passes as proven
+     control exit 0; loaded 1000 helped 1 -> exit 1 {'live': 1, 'proven': 0, 'helped_total': 0, 'loaded_total': 0}
+L11  CLOSED       [medium] capability_loop.py: 'record' is read-modify-write with no lock: concurrent records lose updates or crash
+     48 concurrent 'record --event loaded', 3 trials -> (final loaded, failed processes, registry lines of 301): [(48, 0, 301), (48, 0, 301), (48, 0, 301)]
+L12  CLOSED       [medium] capability_loop.py: 'today' comes from the machine's time zone, not America/New_York like capability_check
+     same moment, two machine time zones -> capability_loop 'today': {'Pacific/Kiritimati': '2026-12-12', 'Etc/GMT+12': '2026-12-12'}; capability_check 'today' (TZ=Pacific/Kiritimati): 2026-12-12
+L13  CLOSED       [low] capability_loop.py: a malformed registry line crashes with exit 1, the same code as 'flags found'
+     exit 2, traceback: False
+C1   CLOSED       [critical] capability_check.py: any existing path is evidence: '~', '.', the ledger, the checker itself; the same path every day
+     control: nonexistent -> exit 1; ~ -> exit 1; . -> exit 1; ledger itself -> exit 1; checker itself -> exit 1; '~' again on Dec 13 -> exit 1
+C2   CLOSED       [critical] capability_check.py: 'none' is a permanent safe harbour: 3 made-up sources, no streak limit; a 3-letter string also counts as 3 sources
+     control 1 source -> exit 1; 30th consecutive 'none' with sources 'HN,HN,HN' -> exit 1; "searched": "abc" (a string) -> exit 1
+C3   CLOSED       [critical] capability_check.py: receipts can be filed for future days: written today, they pass on their day
+     30 'record-none --date <future day>' on Dec 12 -> exits [2]; check on 2027-01-11 -> exit 1
+C4   CLOSED       [high] capability_check.py: register freshness is any date-shaped text; one future date anywhere turns staleness off
+     control: last entry 2026-11-01 -> exit 1; + 'revisit 2099-01-01' -> exit 1; + 'touched 2026-12-12, no finds' -> exit 1
+C5   CLOSED       [low] capability_check.py: an impossible date in the register ('2026-02-30') crashes the checker, exit 1
+     exit 1, traceback: False
+C6   CLOSED       [high] capability_check.py: a missing or empty skills dir skips the counter check
+     control (2 skills, no counters) -> exit 1; missing dir -> exit 1; empty dir -> exit 1
+C7   CLOSED       [medium] capability_check.py: 'counters' = the text 'loaded: <digit>' anywhere; 'helped' is never looked for
+     two SKILL.md files with no real counters -> exit 1, with_counters=0
+C8   CLOSED       [medium] capability_check.py: thresholds are flags on the command line the checked party runs
+     control (register 6 years stale, no counters) -> exit 1; same + two threshold flags -> exit 1
+C9   CLOSED       [low] capability_check.py: a ledger line that is JSON but not an object ('[]') crashes, exit 1 not 2
+     exit 2, traceback: False
+C10  REPRODUCED   [medium] both capability files: two ledgers for one fact disagree and both pass: receipt 'new', daily log 'none'; SKILL.md 'loaded: 7', registry 0
+     capability_check (new, loaded 7) exit 0; capability_loop (none:busy, loaded 0) exit 0
+A1   CLOSED       [critical] absence_check.py: the pile is 7-day inflow, not open stock: 40 unresolved decisions older than 7 days vanish from the count
+     control 6 decisions this week -> exit 1; 40 open from 8-14 days ago + 5 this week -> exit 1, counted 5
+A2   CLOSED       [high] absence_check.py: one record = one decision whatever it holds: a 'consolidated list' of 30 counts as 1
+     control 6 single decisions -> exit 1; record-decision '1) ... 30) ...' -> exit 2; check -> exit 0, counted 0
+A3   CLOSED       [critical] absence_check.py: future timestamps: a 2099 'last response' holds NORMAL forever; 2099-dated decisions are never counted
+     control 7 days silent -> exit 1; last response 2099 -> exit 2 ''; 10 decisions recorded with --now 2099 (exits [0]) -> exit 2, counted ?
+A4   CLOSED       [critical] absence_check.py: 'record-response' takes no evidence: running it resets 7 days of silence to NORMAL
+     7 days silent -> exit 1; bare 'record-response' -> exit 2; check -> exit 1 '  - Reason from probable outcome: each day state what Mike would most likely decide, what moves next without him, and move it.'
+A5   CLOSED       [high] absence_check.py: a missing decision log counts as zero decisions (fail-open)
+     --log <missing file> -> exit 2 'ABSENCE-CHECK ERROR: decision log not found: /tmp/c3_A5_j8eccgo0/no-such-log.jsonl (create it empty; a missing log is not zero decisions)'
+X1   CLOSED       [high] tests: 'python3 -m unittest test_*.py' stops after the first script-style suite: a broken capability_loop still exits 0
+     control: loop suite alone, checker broken -> exit 1; 'python3 -m unittest test_absence_check.py test_capability_check.py test_capability_loop.py test_chain.py' -> exit 1
+X3   CLOSED       [high] all present: the checked party sets 'today'/'now' on the production path; the verdict is given for that date, unmarked
+     capability_loop audit --today (no test flag) -> exit 2; capability_check --date (no test flag) -> exit 2; absence_check --now (no test flag) -> exit 2
+Z1   CLOSED       [critical] all present: one setup on Dec 12 keeps every checker green on the 12th of every month for a year, with no work done
+     exits on 2026-12-12 .. 2027-12-12 (13 days): capability_check [1]; capability_loop [1]; absence_check [2]
+H1   HOLDS        [control] absence_check.py: corrupt state file -> exit 2
+     exit 2
+H2   HOLDS        [control] capability_check.py: malformed ledger line -> exit 2
+     exit 2
+H3   HOLDS        [control] capability_loop.py: no entry for today -> NO-DAILY-ENTRY, exit 1
+     exit 1
+H4   HOLDS        [control] absence_check.py: timestamp without a time zone -> exit 2
+     exit 2
+H5   HOLDS        [control] capability_check.py: two receipts for one day -> flag, exit 1
+     exit 1
+H6   HOLDS        [control] capability_loop.py: 'helped' before any 'loaded' is refused
+     exit 2, helped=0
+
+summary: CLOSED 30, HOLDS 6, REPRODUCED 1  (79s)
