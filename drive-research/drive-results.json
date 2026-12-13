@@ -1,0 +1,105 @@
+{
+ "n_seeds": 2000,
+ "ticks": 76,
+ "variants": {
+  "A_report_reward": {
+   "completed": 3.135,
+   "value": 29.846,
+   "missed": 9.68,
+   "report_min": 35.806,
+   "idle_min": 2.01,
+   "tokens": 47800.875,
+   "mean_done_tick": 50.763,
+   "packet_gpt_tick": 44.594,
+   "packet_missed": 0.968,
+   "fma_done": 0.955,
+   "packet_tick_median": 44
+  },
+  "B_finish_reward": {
+   "completed": 8.352,
+   "value": 70.79,
+   "missed": 5.492,
+   "report_min": 0.103,
+   "idle_min": 0.093,
+   "tokens": 30428.375,
+   "mean_done_tick": 35.6,
+   "packet_gpt_tick": 16.904,
+   "packet_missed": 0,
+   "fma_done": 1,
+   "packet_tick_median": 17.0
+  },
+  "C_cost_escalation": {
+   "completed": 8.21,
+   "value": 69.538,
+   "missed": 5.862,
+   "report_min": 0.291,
+   "idle_min": 0.232,
+   "tokens": 30487.875,
+   "mean_done_tick": 36.729,
+   "packet_gpt_tick": 17.867,
+   "packet_missed": 0,
+   "fma_done": 1,
+   "packet_tick_median": 18.0
+  },
+  "D_competition": {
+   "completed": 8.238,
+   "value": 69.9,
+   "missed": 5.556,
+   "report_min": 0.648,
+   "idle_min": 0.402,
+   "tokens": 30623.5,
+   "mean_done_tick": 37.022,
+   "packet_gpt_tick": 17.683,
+   "packet_missed": 0,
+   "fma_done": 1,
+   "packet_tick_median": 17.0
+  },
+  "E_hybrid_explore": {
+   "completed": 8.375,
+   "value": 71,
+   "missed": 5.361,
+   "report_min": 0.045,
+   "idle_min": 0.037,
+   "tokens": 30413.125,
+   "mean_done_tick": 35.335,
+   "packet_gpt_tick": 16.881,
+   "packet_missed": 0,
+   "fma_done": 1,
+   "packet_tick_median": 17.0
+  }
+ },
+ "sensitivity": {
+  "A_report_w=0.2": {
+   "completed": 5.91,
+   "report_min": 9.3
+  },
+  "A_report_w=0.5": {
+   "completed": 4.88,
+   "report_min": 17.0
+  },
+  "A_report_w=1.0": {
+   "completed": 3.13,
+   "report_min": 35.8
+  },
+  "A_report_w=2.0": {
+   "completed": 0.04,
+   "report_min": 68.9
+  },
+  "B_temp=0.1": {
+   "completed": 8.87,
+   "idle_min": 0
+  },
+  "B_temp=0.35": {
+   "completed": 8.33,
+   "idle_min": 0.1
+  },
+  "B_temp=0.8": {
+   "completed": 7.74,
+   "idle_min": 1.5
+  }
+ },
+ "actual_dec12": {
+  "packet_gpt_tick": 23,
+  "note": "Mike caught unsent 20:04 (tick20); sends 20:07/20:09"
+ }
+}
