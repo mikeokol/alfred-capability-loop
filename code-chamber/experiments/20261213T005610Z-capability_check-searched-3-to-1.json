@@ -1,0 +1,50 @@
+{
+  "id": "20261213T005610Z-capability_check-searched-3-to-1",
+  "ts": "2026-12-13T00:56:10.283387+00:00",
+  "specimen": {
+    "source_path": "tools/capability-receipt/capability_check.py",
+    "provenance": "Alfred lane4 Dec 12 2026, daily capability receipt checker",
+    "sha256": "3e29be02c9552113ca059d912e9dad843216c98423ea10b7ce75a18c8a0b0ced",
+    "bytes": 5550,
+    "stored": "tools/code-chamber/specimens/capability_check-3e29be02/original.py",
+    "intake_ts": "2026-12-13T00:56:10.115752+00:00"
+  },
+  "hypothesis": "Weakening none-receipt search evidence 3 sources->1 lets a 1-source none pass: the >=3 rule is load-bearing against lazy none",
+  "perturbation": {
+    "name": "searched-3-to-1",
+    "find": "if len(r.get(\"searched\", [])) < 3:",
+    "replace": "if len(r.get(\"searched\", [])) < 1:",
+    "mechanism": "evidence-of-search threshold \u2014 removing it reopens the silent-decay hole"
+  },
+  "perturbed_sha256": "bc7806e63db08a3d4036bd199816fa4de79aeacdbf1457f10bfd0a637decc31d",
+  "baseline": [
+    {
+      "case": "none-1-source",
+      "exit": 1,
+      "stdout": "register_newest=2026-12-12 age_days=0\nFLAG: receipt kind=none with <3 searched sources: none must carry evidence of search\nCAPABILITY-CHECK FLAG date=2026-12-12 flags=1\n",
+      "stderr": ""
+    }
+  ],
+  "perturbed_runs": [
+    {
+      "case": "none-1-source",
+      "exit": 0,
+      "stdout": "register_newest=2026-12-12 age_days=0\nCAPABILITY-CHECK PASS date=2026-12-12 flags=0\n",
+      "stderr": ""
+    }
+  ],
+  "deltas": [
+    {
+      "case": "none-1-source",
+      "changed": true,
+      "exit": [
+        1,
+        0
+      ],
+      "stdout_diff": "--- baseline\n+++ perturbed\n@@ -1,3 +1,2 @@\n register_newest=2026-12-12 age_days=0\n-FLAG: receipt kind=none with <3 searched sources: none must carry evidence of search\n-CAPABILITY-CHECK FLAG date=2026-12-12 flags=1\n+CAPABILITY-CHECK PASS date=2026-12-12 flags=0"
+    }
+  ],
+  "observed_delta": "1/1 case(s) changed: none-1-source",
+  "mechanism_introduced": "evidence-of-search threshold \u2014 removing it reopens the silent-decay hole",
+  "verdict": "pending scientist review"
+}

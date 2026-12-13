@@ -1,0 +1,3 @@
+{"id": "20261213T005610Z-capability_loop-archive-14d-to-7d", "specimen": "tools/capability-loop/capability_loop.py", "sha256": "192ef54c48d8", "perturbation": "archive-14d-to-7d", "observed_delta": "1/1 case(s) changed: idle-10d-skill"}
+{"id": "20261213T005610Z-capability_check-searched-3-to-1", "specimen": "tools/capability-receipt/capability_check.py", "sha256": "3e29be02c955", "perturbation": "searched-3-to-1", "observed_delta": "1/1 case(s) changed: none-1-source"}
+{"id": "20261213T005610Z-absence_check-absence-48h-to-24h", "specimen": "tools/absence-protocol/absence_check.py", "sha256": "dcbef7ad6a7a", "perturbation": "absence-48h-to-24h", "observed_delta": "1/1 case(s) changed: silence-36h"}

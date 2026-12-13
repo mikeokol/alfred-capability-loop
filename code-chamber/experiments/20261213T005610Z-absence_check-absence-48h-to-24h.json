@@ -1,0 +1,50 @@
+{
+  "id": "20261213T005610Z-absence_check-absence-48h-to-24h",
+  "ts": "2026-12-13T00:56:10.511711+00:00",
+  "specimen": {
+    "source_path": "tools/absence-protocol/absence_check.py",
+    "provenance": "Alfred exec-G Dec 12 2026, absence protocol checker",
+    "sha256": "dcbef7ad6a7a5f6545f59612c773a262a1aed6cfb6463ea3daed66ceb560bfbf",
+    "bytes": 4436,
+    "stored": "tools/code-chamber/specimens/absence_check-dcbef7ad/original.py",
+    "intake_ts": "2026-12-13T00:56:10.364370+00:00"
+  },
+  "hypothesis": "Absence threshold 48h->24h flips 36h silence from NORMAL exit0 to ABSENCE MODE exit1",
+  "perturbation": {
+    "name": "absence-48h-to-24h",
+    "find": "ABSENCE_HOURS = 48",
+    "replace": "ABSENCE_HOURS = 24",
+    "mechanism": "earlier probable-outcome switch \u2014 trades false absence against piling"
+  },
+  "perturbed_sha256": "0286864a1d059494c170de33a4a57f905bdea6e324766c7180026c307b12b45b",
+  "baseline": [
+    {
+      "case": "silence-36h",
+      "exit": 0,
+      "stdout": "last_mike_response=2026-12-11T00:00:00+00:00 silence_hours=36.0 decisions_trailing_7d=0 limit=5\nNORMAL MODE: Mike responsive within 48h.\n",
+      "stderr": ""
+    }
+  ],
+  "perturbed_runs": [
+    {
+      "case": "silence-36h",
+      "exit": 1,
+      "stdout": "last_mike_response=2026-12-11T00:00:00+00:00 silence_hours=36.0 decisions_trailing_7d=0 limit=5\nABSENCE MODE: >= 24h silence. Required actions:\n  - Assume the probable outcome on reversible items and act; record the assumption and its falsifier. Do not wait for Mike.\n  - Batch, kill, or park every open decision: at most ONE consolidated list may wait for Mike; everything else is closed, killed, or parked with a date.\n  - Daily code self-change receipt: one change to Alfred's own code/gates, tested, filed \u2014 wording-only changes do not count.\n  - Parallax and work reports continue on schedule; absence is not silence. Creative/stretch work continues, not only maintenance.\n  - Reason from probable outcome: each day state what Mike would most likely decide, what moves next without him, and move it.\n",
+      "stderr": ""
+    }
+  ],
+  "deltas": [
+    {
+      "case": "silence-36h",
+      "changed": true,
+      "exit": [
+        0,
+        1
+      ],
+      "stdout_diff": "--- baseline\n+++ perturbed\n@@ -1,2 +1,7 @@\n last_mike_response=2026-12-11T00:00:00+00:00 silence_hours=36.0 decisions_trailing_7d=0 limit=5\n-NORMAL MODE: Mike responsive within 48h.\n+ABSENCE MODE: >= 24h silence. Required actions:\n+  - Assume the probable outcome on reversible items and act; record the assumption and its falsifier. Do not wait for Mike.\n+  - Batch, kill, or park every open decision: at most ONE consolidated list may wait for Mike; everything else is closed, killed, or parked with a date.\n+  - Daily code self-change receipt: one change to Alfred's own code/gates, tested, filed \u2014 wording-only changes do not count.\n+  - Parallax and work reports continue on schedule; absence is not silence. Creative/stretch work continues, not only maintenance.\n+  - Reason from probable outcome: each day state what Mike would most likely decide, what moves next without him, and move it."
+    }
+  ],
+  "observed_delta": "1/1 case(s) changed: silence-36h",
+  "mechanism_introduced": "earlier probable-outcome switch \u2014 trades false absence against piling",
+  "verdict": "pending scientist review"
+}

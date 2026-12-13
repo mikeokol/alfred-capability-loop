@@ -1,0 +1,50 @@
+{
+  "id": "20261213T005610Z-capability_loop-archive-14d-to-7d",
+  "ts": "2026-12-13T00:56:10.042380+00:00",
+  "specimen": {
+    "source_path": "tools/capability-loop/capability_loop.py",
+    "provenance": "Alfred lane2 Dec 12 2026, Voyager/DGM capability loop checker",
+    "sha256": "192ef54c48d805a846b2d67638b87046c31d6535855c1145e421f41b0bb6d7b4",
+    "bytes": 4666,
+    "stored": "tools/code-chamber/specimens/capability_loop-192ef54c/original.py",
+    "intake_ts": "2026-12-13T00:56:09.924134+00:00"
+  },
+  "hypothesis": "Tightening archive rule 14d->7d flags a skill idle 10d that baseline tolerates; exit flips to 1",
+  "perturbation": {
+    "name": "archive-14d-to-7d",
+    "find": "if (today - last).days >= 14:",
+    "replace": "if (today - last).days >= 7:",
+    "mechanism": "faster dead-skill pruning \u2014 tests whether 14d is load-bearing or slack"
+  },
+  "perturbed_sha256": "391868f96f16054ce2e12071420127a94aa5adb80a08f7b364f60b8171aa6b5a",
+  "baseline": [
+    {
+      "case": "idle-10d-skill",
+      "exit": 0,
+      "stdout": "skills live=1 proven(loaded&helped)=1 helped_total=1 loaded_total=1\nPASS\n",
+      "stderr": ""
+    }
+  ],
+  "perturbed_runs": [
+    {
+      "case": "idle-10d-skill",
+      "exit": 1,
+      "stdout": "skills live=1 proven(loaded&helped)=1 helped_total=1 loaded_total=1\nFLAG ARCHIVE-CANDIDATE demo: not loaded in 10d (14d rule)\nFAIL 1 flag(s)\n",
+      "stderr": ""
+    }
+  ],
+  "deltas": [
+    {
+      "case": "idle-10d-skill",
+      "changed": true,
+      "exit": [
+        0,
+        1
+      ],
+      "stdout_diff": "--- baseline\n+++ perturbed\n@@ -1,2 +1,3 @@\n skills live=1 proven(loaded&helped)=1 helped_total=1 loaded_total=1\n-PASS\n+FLAG ARCHIVE-CANDIDATE demo: not loaded in 10d (14d rule)\n+FAIL 1 flag(s)"
+    }
+  ],
+  "observed_delta": "1/1 case(s) changed: idle-10d-skill",
+  "mechanism_introduced": "faster dead-skill pruning \u2014 tests whether 14d is load-bearing or slack",
+  "verdict": "pending scientist review"
+}
